@@ -62,7 +62,7 @@ export const skills = [
 export const milestones = [
   { kind: 'study', when: 'BCA', label: 'Degree', title: 'Bachelor of Computer Applications', place: 'Mahendra Arts & Science College (Autonomous)', text: 'Degree studies in computer applications.' },
   { kind: 'training', when: 'Training', label: 'Cyber security', title: 'Internship Training in Cyber Security', place: 'Training Trains Software Technologies & Institute, Erode', text: 'Fundamental concepts of cyber security.', certificate: 'assets/certs/cyber-security.webp' },
-  { kind: 'training', when: 'Workshop', label: 'Technical', title: 'Technical workshop', place: '', text: 'A technical workshop.' },
+  { kind: 'workshop', when: 'Workshop', label: 'Technical', title: 'Technical workshop', place: '', text: 'A technical workshop.' },
   { kind: 'work', when: 'Internship', label: 'Software', title: 'Software internship', place: 'SKM Egg Products Export (India) Ltd.', text: 'An internship, before joining full time.' },
   { kind: 'now', when: 'Now', label: 'Since August 2026', title: 'Software Developer', place: 'SKM Egg Products Export (India) Ltd.', text: 'Full-time role working on internal business software, APIs and testing.' }
 ];

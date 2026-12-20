@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
 import Title from './Title.jsx';
+import FlowVisual from './FlowVisual.jsx';
 import { concepts, flow } from '../data/content.js';
 import { useMediaQuery } from '../hooks/useMediaQuery.js';
 
-const nodes = ['LLMs', 'RAG', 'Embeddings', 'Vector search', 'AI Agents'];
+const nodes = ['LLMs', 'RAG', 'Embeddings', 'Vector databases', 'AI Agents'];
 // Which node each concept belongs to, in the order of the concept list.
 const home = [0, 1, 2, 3, 3, 4, 0, 0, 4];
 const lead = [0, 1, 2, 3, 5];
@@ -14,6 +15,10 @@ function Neural({ concept, setConcept }) {
   const labels = useRef([]);
   const scene = useRef(null);
   const node = home[concept];
+  const [peek, setPeek] = useState(null);
+  // Hovering or focusing a node previews its explanation; selecting keeps it.
+  const look = (i) => { setPeek(i); scene.current?.hover(i ?? -1); };
+  const [name, text] = concepts[peek === null ? concept : lead[peek]];
 
   useEffect(() => {
     let gone = false;
@@ -39,9 +44,10 @@ function Neural({ concept, setConcept }) {
       <div role="group" aria-label="Concept map">
         {nodes.map((label, i) => (
           <button type="button" key={label} ref={(el) => { labels.current[i] = el; }} aria-pressed={node === i} onClick={() => setConcept(lead[i])}
-            onPointerEnter={() => scene.current?.hover(i)} onPointerLeave={() => scene.current?.hover(-1)} onFocus={() => scene.current?.hover(i)} onBlur={() => scene.current?.hover(-1)}>{label}</button>
+            onPointerEnter={(e) => e.pointerType === 'mouse' && look(i)} onPointerLeave={() => look(null)} onFocus={() => look(i)} onBlur={() => look(null)}>{label}</button>
         ))}
       </div>
+      <p className="concept-text" aria-live="polite"><strong>{name}</strong> {text} <em>Status: learning.</em></p>
     </div>
   );
 }
@@ -76,7 +82,6 @@ export default function AiFlow() {
               <li key={name}><button type="button" aria-pressed={concept === i} onClick={() => setConcept(i)}>{name}</button></li>
             ))}
           </ul>
-          <p className="concept-text" aria-live="polite"><strong>{concepts[concept][0]}</strong> {concepts[concept][1]} <em>Status: learning.</em></p>
         </div>
         <Neural concept={concept} setConcept={setConcept} />
       </div>
@@ -100,9 +105,12 @@ export default function AiFlow() {
 
             <div className="flow-detail" aria-live="polite">
               <AnimatePresence mode="wait" initial={false}>
-                <motion.div key={step} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -14 }} transition={{ duration: 0.2 }}>
-                  <p className="sample">{flow[step].sample}</p>
-                  <p>{flow[step].text}</p>
+                <motion.div key={step} className="stage-row" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -14 }} transition={{ duration: 0.2 }}>
+                  <div>
+                    <p className="sample">{flow[step].sample}</p>
+                    <p>{flow[step].text}</p>
+                  </div>
+                  <FlowVisual step={step} />
                 </motion.div>
               </AnimatePresence>
             </div>

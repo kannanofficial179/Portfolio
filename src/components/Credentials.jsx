@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import Reveal from './Reveal.jsx';
 import Title from './Title.jsx';
+import Viewer from './Viewer.jsx';
 import { certificateCategories, certificates } from '../data/content.js';
 import { asset, site } from '../data/site.js';
 
@@ -11,22 +13,24 @@ const readable = (iso) => {
   return `${d} ${months[m - 1]} ${y}`;
 };
 const tabs = ['All', ...certificateCategories.filter((c) => certificates.some((x) => x.category === c))];
+const thumb = (path) => asset(path.replace('certs/', 'certs/thumb/'));
 
-/* A copy of the certificate with signatures, verification links, numbers and contact details blanked. */
-function Plate({ cert }) {
-  return (
-    <a className="plate" data-cursor="open" href={asset(cert.image)} target="_blank" rel="noopener noreferrer">
-      <img src={asset(cert.image)} alt={`Certificate: ${cert.name}, ${cert.issuer}`} loading="lazy" />
-      <span>Open full size</span>
-    </a>
-  );
-}
-
+/* The published images have signatures, verification links, numbers and contact details blanked. */
 export default function Credentials() {
   const [filter, setFilter] = useState('All');
-  const [selected, setSelected] = useState(certificates[0].name);
+  const [open, setOpen] = useState(null);
   const shown = certificates.filter((c) => filter === 'All' || c.category === filter);
-  const current = shown.find((c) => c.name === selected) || shown[0];
+  const items = shown.map((c) => ({
+    title: c.name,
+    sub: `${c.issuer}, ${readable(c.date)}`,
+    node: <img src={asset(c.image)} alt={`Certificate: ${c.name}, ${c.issuer}`} />
+  }));
+  // The link still opens the image without JavaScript, or in a new tab on a modified click.
+  const view = (e, i) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    setOpen(i);
+  };
 
   return (
     <section className="credentials" id="credentials" aria-labelledby="credTitle">
@@ -36,27 +40,30 @@ export default function Credentials() {
           <p className="degree-name">Bachelor of Computer Applications</p>
           <p>{site.institution}{site.graduation && `, ${site.graduation}`}</p>
         </Reveal>
-        <p className="training-note">Also completed: cyber security internship training (listed below) and a technical workshop.</p>
+        <p className="training-note">Also completed: cyber security internship training (shown below) and a technical workshop.</p>
 
         <div className="cert-filters" role="group" aria-label="Filter certificates">
           {tabs.map((tab) => <button type="button" key={tab} aria-pressed={filter === tab} onClick={() => setFilter(tab)}>{tab}</button>)}
         </div>
         <p className="sr-only" role="status">Showing {shown.length} certificates</p>
 
-        <div className="archive">
-          <ul>
-            {shown.map((c) => (
-              <li key={c.name} className={c.name === current.name ? 'on' : ''}>
-                <button type="button" aria-expanded={c.name === current.name} onClick={() => setSelected(c.name)} onPointerEnter={(e) => e.pointerType === 'mouse' && setSelected(c.name)}>
-                  <span>{c.name}</span>
-                  <time dateTime={c.date}>{readable(c.date)}</time>
-                </button>
-                <div className="plate-inline"><Plate cert={c} /></div>
-              </li>
+        <ul className="wall">
+          <AnimatePresence initial={false} mode="popLayout">
+            {shown.map((c, i) => (
+              <motion.li key={c.name} layout initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.94 }} transition={{ duration: 0.45, ease: [0.7, 0, 0.2, 1] }}>
+                <a href={asset(c.image)} target="_blank" rel="noopener noreferrer" data-cursor="open" onClick={(e) => view(e, i)}>
+                  <span className="mount"><img src={thumb(c.image)} alt="" loading="lazy" /></span>
+                  <span className="placard">
+                    <strong>{c.name}</strong>
+                    <span>{c.issuer}</span>
+                    <time dateTime={c.date}>{readable(c.date)}</time>
+                  </span>
+                </a>
+              </motion.li>
             ))}
-          </ul>
-          <div className="preview"><Plate cert={current} /></div>
-        </div>
+          </AnimatePresence>
+        </ul>
+        <Viewer items={items} index={open} setIndex={setOpen} label="Certificate viewer" />
       </div>
     </section>
   );

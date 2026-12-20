@@ -40,7 +40,13 @@ export function mountNeural(canvas, labels) {
   });
   const bead = new SphereGeometry(0.09, 10, 10);
   const beadMaterial = new MeshBasicMaterial({ color: HOT });
-  const signals = links.map(() => { const m = new Mesh(bead, beadMaterial); group.add(m); return m; });
+  const quiet = new MeshBasicMaterial({ color: BONE, transparent: true, opacity: 0.8 });
+  // Three particles travel along every link; those on the chosen node's links are larger and orange.
+  const signals = links.flatMap((link, i) => [0, 1, 2].map((k) => {
+    const mesh = new Mesh(bead, quiet);
+    group.add(mesh);
+    return { mesh, link, offset: k / 3 + i * 0.17 };
+  }));
 
   const stage = createStage(canvas, {
     fov: 34,
@@ -49,7 +55,6 @@ export function mountNeural(canvas, labels) {
       facing.setFromUnitVectors(point.copy(nodes[active]).normalize(), front);
       if (still) group.quaternion.copy(facing);
       else group.quaternion.slerp(facing, Math.min(1, delta * 2.2));
-      group.position.y = still ? 0 : Math.sin(time * 0.6) * 0.12;
       meshes.forEach((m, i) => {
         const on = i === active;
         const over = i === hovered;
@@ -59,13 +64,14 @@ export function mountNeural(canvas, labels) {
         m.scale.setScalar(still ? size : m.scale.x + (size - m.scale.x) * Math.min(1, delta * 8));
         if (!still) m.rotation.y += delta * (on ? 1.2 : 0.4);
       });
-      signals.forEach((s, i) => {
-        const [a, b] = links[i];
-        s.visible = !still && (a === active || b === active || a === hovered || b === hovered);
-        const lead = a === active || a === hovered;
-        const from = lead ? a : b, to = lead ? b : a;
-        s.position.lerpVectors(nodes[from], nodes[to], (time * 0.55 + i * 0.17) % 1);
-      });
+      for (const { mesh, link: [a, b], offset } of signals) {
+        const busy = a === active || b === active || a === hovered || b === hovered;
+        const lead = a === active || a === hovered || !busy;
+        mesh.material = busy ? beadMaterial : quiet;
+        mesh.scale.setScalar(busy ? 1.15 : 0.55);
+        mesh.visible = !still;
+        mesh.position.lerpVectors(nodes[lead ? a : b], nodes[lead ? b : a], (time * (busy ? 0.55 : 0.25) + offset) % 1);
+      }
       group.updateMatrixWorld();
       labels.forEach((label, i) => {
         point.copy(nodes[i]).applyMatrix4(group.matrixWorld);
@@ -73,7 +79,7 @@ export function mountNeural(canvas, labels) {
         point.project(camera);
         const x = Math.min(width - label.offsetWidth / 2, Math.max(label.offsetWidth / 2, (point.x * 0.5 + 0.5) * width));
         const y = Math.min(height - 24, Math.max(24, (-point.y * 0.5 + 0.5) * height + 30));
-        label.style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px)`;
+        label.style.transform = `translate(-50%, -50%) translate(${Math.round(x)}px, ${Math.round(y)}px)`;
         label.style.zIndex = String(10 + Math.round(depth));
       });
     }
