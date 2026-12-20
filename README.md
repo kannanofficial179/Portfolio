@@ -25,7 +25,7 @@ public/                 Images, icons, social preview, 404 page, robots.txt
 src/App.jsx             Page composition
 src/components/         One component per section, plus shared pieces
 src/data/site.js        Your links, photo and education details
-src/data/content.js     Text and skills
+src/data/content.js     Text, projects, skills and certificates
 src/hooks/              Media query and active-section hooks
 src/styles.css          Design tokens, layout and responsive rules
 .github/workflows/      Automatic deployment
@@ -72,4 +72,4 @@ The site names your employer and describes internal projects in general terms, w
 
 ## Credits
 
-Fonts: Bricolage Grotesque and Instrument Sans, SIL Open Font License (`src/assets/fonts/`). Technology logos: Devicon, MIT licence (`public/assets/tech/`); the logos remain trademarks of their owners.
+Fonts: Bricolage Grotesque, Instrument Sans and Instrument Serif, SIL Open Font License (`src/assets/fonts/`).

@@ -6,7 +6,7 @@ import { ragSteps } from '../data/content.js';
 export default function RagPipeline() {
   const [step, setStep] = useState(0);
   return (
-    <Reveal className="pipeline glass">
+    <Reveal className="pipeline">
       <h3>How a RAG system answers a question</h3>
       <p className="pipeline-hint">Select a step to see what happens there.</p>
       <ol>

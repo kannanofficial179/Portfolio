@@ -6,7 +6,7 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/kannan-c-developer/',
 
   photo: '',        // e.g. 'assets/profile.jpg' (file in public/assets). Empty keeps the KC monogram.
-  institution: '',  // college or university for your BCA
+  institution: 'Mahendra Arts & Science College (Autonomous)',
   graduation: '',   // e.g. '2023 – 2026'
   resume: ''        // e.g. 'assets/resume.pdf' (put the file in public/assets). Empty hides the button.
 };
