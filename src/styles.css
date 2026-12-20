@@ -211,13 +211,9 @@ main:focus { outline: none; }
 .archive li time { font-size: .85rem; color: var(--muted); white-space: nowrap; }
 .archive li.on button { padding-left: 1rem; box-shadow: inset 3px 0 #12151f; }
 .preview { position: sticky; top: 6rem; }
-.plate { display: flex; flex-direction: column; gap: .5rem; padding: clamp(1.5rem, 3vw, 2.75rem); background: #0d1122; color: var(--text); border: 8px solid #fff; box-shadow: 0 30px 60px -35px rgba(10, 14, 40, .6); }
-.plate-issuer { font-size: .88rem; font-weight: 600; color: var(--cyan); }
-.plate-name { font: italic 400 2.6rem var(--serif); margin-top: 1.5rem; }
-.plate-title { font: 600 1.45rem/1.25 var(--display); }
-.plate-date { font-size: .9rem; color: #aab1c6; }
-.plate ul { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: 1.5rem; }
-.plate li { font-size: .82rem; padding: .2rem .6rem; border: 1px solid rgba(255, 255, 255, .25); }
+.plate { display: block; padding: .6rem; background: #fff; text-decoration: none; box-shadow: 0 30px 60px -35px rgba(10, 14, 40, .6); }
+.plate img { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: contain; }
+.plate span { display: block; padding: .6rem .25rem .1rem; font-size: .88rem; font-weight: 600; text-align: center; }
 .plate-inline { display: none; }
 
 /* ---------- Contact and footer ---------- */

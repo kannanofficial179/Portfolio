@@ -61,10 +61,10 @@ export const skills = [
    are not yet verified, so none are shown. */
 export const milestones = [
   { kind: 'study', when: 'BCA', label: 'Degree', title: 'Bachelor of Computer Applications', place: 'Mahendra Arts & Science College (Autonomous)', text: 'Degree studies in computer applications.' },
-  { kind: 'training', when: '2025', label: '15-day internship training', title: 'Internship Training in Cyber Security', place: 'Training Trains Software Technologies & Institute, Erode', text: '27 May to 13 June 2025. Fundamental concepts of cyber security.' },
-  { kind: 'training', when: '1 day', label: 'Workshop', title: 'Technical workshop', place: '', text: 'A one-day technical workshop.' },
-  { kind: 'work', when: '2 months', label: 'Internship', title: 'Software internship', place: 'SKM Egg Products Export (India) Ltd.', text: 'A two-month internship, before joining full time.' },
-  { kind: 'now', when: 'Now', label: 'August 2026 – Present', title: 'Software Developer', place: 'SKM Egg Products Export (India) Ltd.', text: 'Full-time role working on internal business software, APIs and testing.' }
+  { kind: 'training', when: 'Training', label: 'Cyber security', title: 'Internship Training in Cyber Security', place: 'Training Trains Software Technologies & Institute, Erode', text: 'Fundamental concepts of cyber security.', certificate: 'assets/certs/cyber-security.webp' },
+  { kind: 'training', when: 'Workshop', label: 'Technical', title: 'Technical workshop', place: '', text: 'A technical workshop.' },
+  { kind: 'work', when: 'Internship', label: 'Software', title: 'Software internship', place: 'SKM Egg Products Export (India) Ltd.', text: 'An internship, before joining full time.' },
+  { kind: 'now', when: 'Now', label: 'Since August 2026', title: 'Software Developer', place: 'SKM Egg Products Export (India) Ltd.', text: 'Full-time role working on internal business software, APIs and testing.' }
 ];
 
 export const strengths = ['Logical thinking', 'Analytical thinking', 'Critical thinking', 'Creative thinking', 'Problem-solving', 'Quick learning', 'Adaptability', 'Decision-making', 'Attention to detail', 'Continuous learning', 'Team collaboration', 'Technical research'];
@@ -77,16 +77,16 @@ export const interests = ['artificial intelligence', 'game development', 'UI/UX 
 export const certificateCategories = ['Internships', 'Workshops', 'Technical Training', 'Certifications'];
 
 export const certificates = [
-  { name: 'Internship Training in Cyber Security', issuer: 'Training Trains Software Technologies & Institute, Erode', date: '2025-06-13', category: 'Internships', skills: ['Cyber security fundamentals'], duration: '15 days (27 May – 13 June 2025)' },
-  { name: 'Collaborating with G Suite Apps', issuer: 'Coursera', date: '2025-11-15', category: 'Certifications', skills: ['Google Workspace', 'Collaboration'] },
-  { name: 'MongoDB Basics for Students', issuer: 'MongoDB, Inc.', date: '2025-06-12', category: 'Technical Training', skills: ['MongoDB'] },
-  { name: 'Build a free website with WordPress', issuer: 'Coursera Project Network', date: '2025-04-04', category: 'Technical Training', skills: ['WordPress'] },
-  { name: 'Business Analysis & Process Management', issuer: 'Coursera Project Network', date: '2025-04-04', category: 'Certifications', skills: ['Business analysis', 'Process management'] },
-  { name: 'Design Online Course Printables using Canva', issuer: 'Coursera Project Network', date: '2025-04-04', category: 'Certifications', skills: ['Canva', 'Design'] },
-  { name: 'Use Canva to Design Digital Course Collateral', issuer: 'Coursera Project Network', date: '2025-04-04', category: 'Certifications', skills: ['Canva', 'Design'] },
-  { name: 'Business Email', issuer: 'HP LIFE, HP Foundation', date: '2025-04-03', category: 'Certifications', skills: ['Business communication', 'Professional email'] },
-  { name: 'Create Charts and Dashboards Using Microsoft Excel', issuer: 'Coursera Project Network', date: '2025-03-31', category: 'Technical Training', skills: ['Microsoft Excel', 'Charts', 'Dashboards'] },
-  { name: 'Create a Project Management Tracker using Microsoft Excel', issuer: 'Coursera Project Network', date: '2025-03-31', category: 'Technical Training', skills: ['Microsoft Excel', 'Project tracking'], duration: 'About 1 hour' },
-  { name: 'Introduction to Data Analysis using Microsoft Excel', issuer: 'Coursera Project Network', date: '2025-03-31', category: 'Technical Training', skills: ['Microsoft Excel', 'Data analysis'] },
-  { name: 'Getting Started with Microsoft Excel', issuer: 'Coursera Project Network', date: '2025-03-30', category: 'Technical Training', skills: ['Microsoft Excel'] }
+  { name: 'Internship Training in Cyber Security', image: 'assets/certs/cyber-security.webp', issuer: 'Training Trains Software Technologies & Institute, Erode', date: '2025-06-13', category: 'Internships', skills: ['Cyber security fundamentals'] },
+  { name: 'Collaborating with G Suite Apps', image: 'assets/certs/g-suite.webp', issuer: 'Coursera', date: '2025-11-15', category: 'Certifications', skills: ['Google Workspace', 'Collaboration'] },
+  { name: 'MongoDB Basics for Students', image: 'assets/certs/mongodb.webp', issuer: 'MongoDB, Inc.', date: '2025-06-12', category: 'Technical Training', skills: ['MongoDB'] },
+  { name: 'Build a free website with WordPress', image: 'assets/certs/wordpress.webp', issuer: 'Coursera Project Network', date: '2025-04-04', category: 'Technical Training', skills: ['WordPress'] },
+  { name: 'Business Analysis & Process Management', image: 'assets/certs/business-analysis.webp', issuer: 'Coursera Project Network', date: '2025-04-04', category: 'Certifications', skills: ['Business analysis', 'Process management'] },
+  { name: 'Design Online Course Printables using Canva', image: 'assets/certs/canva-printables.webp', issuer: 'Coursera Project Network', date: '2025-04-04', category: 'Certifications', skills: ['Canva', 'Design'] },
+  { name: 'Use Canva to Design Digital Course Collateral', image: 'assets/certs/canva-collateral.webp', issuer: 'Coursera Project Network', date: '2025-04-04', category: 'Certifications', skills: ['Canva', 'Design'] },
+  { name: 'Business Email', image: 'assets/certs/business-email.webp', issuer: 'HP LIFE, HP Foundation', date: '2025-04-03', category: 'Certifications', skills: ['Business communication', 'Professional email'] },
+  { name: 'Create Charts and Dashboards Using Microsoft Excel', image: 'assets/certs/excel-charts.webp', issuer: 'Coursera Project Network', date: '2025-03-31', category: 'Technical Training', skills: ['Microsoft Excel', 'Charts', 'Dashboards'] },
+  { name: 'Create a Project Management Tracker using Microsoft Excel', image: 'assets/certs/excel-tracker.webp', issuer: 'Coursera Project Network', date: '2025-03-31', category: 'Technical Training', skills: ['Microsoft Excel', 'Project tracking'] },
+  { name: 'Introduction to Data Analysis using Microsoft Excel', image: 'assets/certs/excel-analysis.webp', issuer: 'Coursera Project Network', date: '2025-03-31', category: 'Technical Training', skills: ['Microsoft Excel', 'Data analysis'] },
+  { name: 'Getting Started with Microsoft Excel', image: 'assets/certs/excel-start.webp', issuer: 'Coursera Project Network', date: '2025-03-30', category: 'Technical Training', skills: ['Microsoft Excel'] }
 ];

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { milestones } from '../data/content.js';
+import { asset } from '../data/site.js';
 import { useMediaQuery } from '../hooks/useMediaQuery.js';
 
 /* A timeline that travels sideways as you scroll on larger screens, and stacks on small ones. */
@@ -37,6 +38,7 @@ export default function Path() {
               <h3>{m.title}</h3>
               {m.place && <p className="stop-place">{m.place}</p>}
               <p className="stop-text">{m.text}</p>
+              {m.certificate && <a className="arrow-link" href={asset(m.certificate)} target="_blank" rel="noopener noreferrer">View certificate</a>}
             </li>
           ))}
         </motion.ol>

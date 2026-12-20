@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import Reveal from './Reveal.jsx';
 import { certificateCategories, certificates } from '../data/content.js';
-import { site } from '../data/site.js';
+import { asset, site } from '../data/site.js';
 
 // Fixed wording, so the pre-rendered page matches what the browser renders.
 const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -11,17 +11,13 @@ const readable = (iso) => {
 };
 const tabs = ['All', ...certificateCategories.filter((c) => certificates.some((x) => x.category === c))];
 
-/* A preview made from the certificate's public details only, never the scan itself. */
+/* A copy of the certificate with signatures, verification links, numbers and contact details blanked. */
 function Plate({ cert }) {
   return (
-    <div className="plate">
-      <p className="plate-issuer">{cert.issuer}</p>
-      <p className="plate-name">Kannan C</p>
-      <p className="plate-title">{cert.name}</p>
-      <p className="plate-date">Completed {readable(cert.date)}</p>
-      {cert.duration && <p className="plate-date">Duration: {cert.duration}</p>}
-      <ul>{cert.skills.map((s) => <li key={s}>{s}</li>)}</ul>
-    </div>
+    <a className="plate" href={asset(cert.image)} target="_blank" rel="noopener noreferrer">
+      <img src={asset(cert.image)} alt={`Certificate: ${cert.name}, ${cert.issuer}`} loading="lazy" />
+      <span>Open full size</span>
+    </a>
   );
 }
 
@@ -39,7 +35,7 @@ export default function Credentials() {
           <p className="degree-name">Bachelor of Computer Applications</p>
           <p>{site.institution}{site.graduation && `, ${site.graduation}`}</p>
         </Reveal>
-        <p className="training-note">Also completed: 15-day cyber security internship training (listed below) and a one-day technical workshop.</p>
+        <p className="training-note">Also completed: cyber security internship training (listed below) and a technical workshop.</p>
 
         <div className="cert-filters" role="group" aria-label="Filter certificates">
           {tabs.map((tab) => <button type="button" key={tab} aria-pressed={filter === tab} onClick={() => setFilter(tab)}>{tab}</button>)}
