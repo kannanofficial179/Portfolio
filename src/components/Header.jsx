@@ -8,7 +8,7 @@ const ids = navLinks.map(([id]) => id);
 
 export default function Header({ open, setOpen }) {
   const active = useActiveSection(ids);
-  const mobile = useMediaQuery('(max-width: 860px)');
+  const mobile = useMediaQuery('(max-width: 1000px)');
   const [scrolled, setScrolled] = useState(false);
   const header = useRef(null);
   const toggle = useRef(null);

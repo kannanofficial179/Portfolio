@@ -32,9 +32,11 @@
   <noscript><style>
     /* Without JavaScript, show everything that would otherwise animate in. */
     #root [style] { opacity: 1 !important; transform: none !important; }
-    .loader, .menu-toggle { display: none !important; }
-    .panel, .inline-text { display: block !important; }
-    @media (max-width: 860px) { .site-header nav { display: none; } }
+    .menu-toggle, .name-field { display: none !important; }
+    .area-body { grid-template-rows: 1fr !important; visibility: visible !important; }
+    .plate-inline { display: block !important; }
+    .about-statement span { opacity: 1 !important; }
+    @media (max-width: 1000px) { .site-header nav { display: none; } }
   </style></noscript>
 </head>
 <body>

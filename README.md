@@ -25,7 +25,7 @@ public/                 Images, icons, social preview, 404 page, robots.txt
 src/App.jsx             Page composition
 src/components/         One component per section, plus shared pieces
 src/data/site.js        Your links, photo and education details
-src/data/content.js     Text, projects, skills and certificates
+src/data/content.js     Text, work areas, skills, journey and certificates
 src/hooks/              Media query and active-section hooks
 src/styles.css          Design tokens, layout and responsive rules
 .github/workflows/      Automatic deployment
@@ -44,7 +44,7 @@ Edit `src/data/site.js`:
 | `institution`, `graduation` | shown under your degree when set |
 | `resume` | `assets/resume.pdf`, with the file in `public/assets/`; adds a Download Resume button |
 
-Empty values show as "Not added yet", so fill them in before sharing the link. Everything in the site is public.
+Empty values are left off the page. Everything in the site is public.
 
 In `src/data/content.js`, each skill has a level: `used` (used in your work or projects), `kit` (also in your toolkit) or `learn` (still learning). Check each one against your real experience.
 
@@ -61,13 +61,13 @@ Do not use "Deploy from a branch": the repository holds source code, not the bui
 
 ## Before you publish
 
-The site names your employer and describes internal projects in general terms, with illustrations rather than screenshots. Confirm your employer is comfortable with that, and never commit company code, data, screenshots or internal addresses to this repository.
+The site names your employer and describes your work by general area, without naming internal projects. Confirm your employer is comfortable with that, and never commit company code, data, screenshots or internal addresses to this repository.
 
 ## Accessibility and performance
 
 - Semantic landmarks, skip link, visible keyboard focus, labelled controls.
-- With "reduce motion" enabled, movement and the loading screen are turned off.
-- The hero canvas pauses when off screen or in a background tab.
+- With "reduce motion" enabled, movement and scroll-driven sections are turned off.
+- The hero canvas stops drawing once the characters settle.
 - The page is pre-rendered, so text is readable without JavaScript.
 
 ## Credits
