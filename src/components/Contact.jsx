@@ -1,9 +1,9 @@
 import Reveal from './Reveal.jsx';
 import Icon from './Icon.jsx';
 import { spotlight } from './spotlight.js';
-import { site } from '../data/site.js';
+import { asset, site } from '../data/site.js';
 
-const methods = [['email', 'Email', 'mail'], ['github', 'GitHub', 'git'], ['linkedin', 'LinkedIn', 'in']];
+const methods = [['email', 'Email', 'mail'], ['github', 'GitHub', 'github'], ['linkedin', 'LinkedIn', 'in']];
 const short = (value) => value.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
 export default function Contact({ notify }) {
@@ -29,7 +29,10 @@ export default function Contact({ notify }) {
       <Reveal className="contact-panel glass">
         <h2 id="contactTitle">Let’s build something useful.</h2>
         <p>Have a role, a project or a problem that software could solve? I’d like to hear about it.</p>
-        <a className="btn btn-primary" {...linkProps(primary[0], primary[1])}>Contact Me</a>
+        <div className="actions">
+          <a className="btn btn-primary" {...linkProps(primary[0], primary[1])}>Contact Me</a>
+          {site.resume && <a className="btn btn-ghost" href={asset(site.resume)} download><Icon name="download" />Download Resume</a>}
+        </div>
         <ul className="contact-list">
           {methods.map(([key, name, icon]) => (
             <li key={key}>

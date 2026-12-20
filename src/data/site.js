@@ -7,7 +7,8 @@ export const site = {
 
   photo: '',        // e.g. 'assets/profile.jpg' (file in public/assets). Empty keeps the KC monogram.
   institution: '',  // college or university for your BCA
-  graduation: ''    // e.g. '2023 – 2026'
+  graduation: '',   // e.g. '2023 – 2026'
+  resume: ''        // e.g. 'assets/resume.pdf' (put the file in public/assets). Empty hides the button.
 };
 
 /* Resolves a file in public/ against the GitHub Pages base path. */

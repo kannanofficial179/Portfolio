@@ -25,7 +25,7 @@ public/                 Images, icons, social preview, 404 page, robots.txt
 src/App.jsx             Page composition
 src/components/         One component per section, plus shared pieces
 src/data/site.js        Your links, photo and education details
-src/data/content.js     Text, projects and skills
+src/data/content.js     Text and skills
 src/hooks/              Media query and active-section hooks
 src/styles.css          Design tokens, layout and responsive rules
 .github/workflows/      Automatic deployment
@@ -42,10 +42,11 @@ Edit `src/data/site.js`:
 | `linkedin` | `https://www.linkedin.com/in/your-profile` |
 | `photo` | `assets/profile.jpg`, with the file in `public/assets/` (square, under 150 KB) |
 | `institution`, `graduation` | shown under your degree when set |
+| `resume` | `assets/resume.pdf`, with the file in `public/assets/`; adds a Download Resume button |
 
 Empty values show as "Not added yet", so fill them in before sharing the link. Everything in the site is public.
 
-In `src/data/content.js`, each skill has a level: `used` (used in your work or projects), `kit` (also in your toolkit) or `learn` (still learning). Check each one against your real experience. When you finish an AI experiment, move it from `experiments` to `projects`.
+In `src/data/content.js`, each skill has a level: `used` (used in your work or projects), `kit` (also in your toolkit) or `learn` (still learning). Check each one against your real experience.
 
 ## Deploy to GitHub Pages
 
@@ -71,4 +72,4 @@ The site names your employer and describes internal projects in general terms, w
 
 ## Credits
 
-Fonts: Bricolage Grotesque and Instrument Sans, SIL Open Font License. Licences are in `src/assets/fonts/`.
+Fonts: Bricolage Grotesque and Instrument Sans, SIL Open Font License (`src/assets/fonts/`). Technology logos: Devicon, MIT licence (`public/assets/tech/`); the logos remain trademarks of their owners.

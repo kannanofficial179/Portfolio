@@ -1,30 +1,23 @@
+import NeuralCanvas from './NeuralCanvas.jsx';
 import Reveal from './Reveal.jsx';
 import SectionHead from './SectionHead.jsx';
-import SkillCard from './SkillCard.jsx';
+import ConceptMap from './ConceptMap.jsx';
 import RagPipeline from './RagPipeline.jsx';
-import { aiGroups, experiments } from '../data/content.js';
+import { learningList } from '../data/content.js';
 
 export default function AiSection() {
   return (
-    <section className="section ai" id="ai" aria-labelledby="aiTitle">
-      <SectionHead id="aiTitle" title="AI and intelligent applications">I’m exploring AI engineering and how it can fit into real business solutions. These are areas I’m learning, not claims of production experience.</SectionHead>
-      <RagPipeline />
-      <Reveal as="ul" className="legend ai-legend">
-        <li><i className="dot dot-learn" />Learning and exploring</li>
-        <li><i className="dot dot-kit" />Also in my toolkit</li>
-      </Reveal>
-      <div className="skill-grid">
-        {aiGroups.map((group) => <Reveal key={group.title} className="card-slot"><SkillCard {...group} /></Reveal>)}
-      </div>
-      <div className="experiments">
-        <Reveal as="h3">AI Experiments &amp; Intelligent Systems</Reveal>
-        <Reveal as="p">Ideas I plan to explore. None of these is presented as a finished project.</Reveal>
-        <ul>
-          {experiments.map(([title, text]) => (
-            <Reveal as="li" key={title}><h4>{title}</h4><p>{text}</p><span>Planned exploration</span></Reveal>
-          ))}
-        </ul>
-      </div>
-    </section>
+    <div className="ai-band">
+      <NeuralCanvas />
+      <section className="section" id="ai" aria-labelledby="aiTitle">
+        <SectionHead id="aiTitle" title="AI and intelligent systems">I’m exploring AI engineering and how it can fit into real business solutions. These are areas I’m learning, not claims of production experience.</SectionHead>
+        <ConceptMap />
+        <RagPipeline />
+        <Reveal className="learning">
+          <h3>Also on my learning list</h3>
+          <ul>{learningList.map((item) => <li key={item}>{item}</li>)}</ul>
+        </Reveal>
+      </section>
+    </div>
   );
 }
