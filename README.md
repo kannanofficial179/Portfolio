@@ -67,9 +67,9 @@ The site names your employer and describes your work by general area, without na
 
 - Semantic landmarks, skip link, visible keyboard focus, labelled controls.
 - With "reduce motion" enabled, movement and scroll-driven sections are turned off.
-- The hero canvas stops drawing once the characters settle.
+- The 3D scenes load separately, draw only while on screen, and show a flat fallback without WebGL.
 - The page is pre-rendered, so text is readable without JavaScript.
 
 ## Credits
 
-Fonts: Bricolage Grotesque, Instrument Sans and Instrument Serif, SIL Open Font License (`src/assets/fonts/`).
+Fonts: Anybody and Instrument Sans, SIL Open Font License (`src/assets/fonts/`). 3D: Three.js (MIT). All artwork is original.

@@ -1,7 +1,49 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
+import Title from './Title.jsx';
 import { concepts, flow } from '../data/content.js';
 import { useMediaQuery } from '../hooks/useMediaQuery.js';
+
+const nodes = ['LLMs', 'RAG', 'Embeddings', 'Vector search', 'AI Agents'];
+// Which node each concept belongs to, in the order of the concept list.
+const home = [0, 1, 2, 3, 3, 4, 0, 0, 4];
+const lead = [0, 1, 2, 3, 5];
+
+function Neural({ concept, setConcept }) {
+  const canvas = useRef(null);
+  const labels = useRef([]);
+  const scene = useRef(null);
+  const node = home[concept];
+
+  useEffect(() => {
+    let gone = false;
+    const near = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      near.disconnect();
+      import('../three/neural.js').then(({ mountNeural }) => {
+        if (gone) return;
+        canvas.current.parentElement.classList.add('live');
+        scene.current = mountNeural(canvas.current, labels.current);
+        scene.current.select(Number(canvas.current.dataset.node));
+      }).catch(() => {}); // Without WebGL the nodes stay as a plain row of buttons.
+    }, { rootMargin: '400px' });
+    near.observe(canvas.current);
+    return () => { gone = true; near.disconnect(); scene.current?.dispose(); };
+  }, []);
+
+  useEffect(() => { scene.current?.select(node); }, [node]);
+
+  return (
+    <div className="neural">
+      <canvas ref={canvas} data-node={node} aria-hidden="true" />
+      <div role="group" aria-label="Concept map">
+        {nodes.map((label, i) => (
+          <button type="button" key={label} ref={(el) => { labels.current[i] = el; }} aria-pressed={node === i} onClick={() => setConcept(lead[i])}>{label}</button>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function AiFlow() {
   const track = useRef(null);
@@ -24,11 +66,25 @@ export default function AiFlow() {
 
   return (
     <section className="ai" id="ai" aria-labelledby="aiTitle">
+      <div className="wrap ai-map">
+        <div>
+          <Title id="aiTitle">Inside an AI system</Title>
+          <p className="intro">Concepts I’m learning. Choose one to see where it sits. This is learning, not a production system.</p>
+          <ul className="concept-list">
+            {concepts.map(([name], i) => (
+              <li key={name}><button type="button" aria-pressed={concept === i} onClick={() => setConcept(i)}>{name}</button></li>
+            ))}
+          </ul>
+          <p className="concept-text" aria-live="polite"><strong>{concepts[concept][0]}</strong> {concepts[concept][1]} <em>Status: learning.</em></p>
+        </div>
+        <Neural concept={concept} setConcept={setConcept} />
+      </div>
+
       <div className={`flow-track${pinned ? ' pinned' : ''}`} ref={track}>
         <div className="flow-view">
           <div className="wrap">
-            <h2 id="aiTitle" className="title">How an AI answer gets built</h2>
-            <p className="intro">The architecture I’m studying: retrieval-augmented generation. {pinned ? 'Keep scrolling' : 'Select a stage'} to follow one question through it. This is learning, not a production system.</p>
+            <h3 className="flow-title">How an AI answer gets built</h3>
+            <p className="intro">Retrieval-augmented generation. {pinned ? 'Keep scrolling' : 'Select a stage'} to follow one question through it.</p>
 
             <ol className="flow">
               {flow.map((stage, i) => (
@@ -51,16 +107,6 @@ export default function AiFlow() {
             </div>
           </div>
         </div>
-      </div>
-
-      <div className="wrap concepts">
-        <h3>Concepts I’m learning</h3>
-        <ul>
-          {concepts.map(([name], i) => (
-            <li key={name}><button type="button" aria-pressed={concept === i} onClick={() => setConcept(i)}>{name}</button></li>
-          ))}
-        </ul>
-        <p className="concept-text" aria-live="polite"><strong>{concepts[concept][0]}</strong> {concepts[concept][1]} <em>Status: learning.</em></p>
       </div>
     </section>
   );

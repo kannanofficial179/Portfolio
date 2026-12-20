@@ -8,7 +8,7 @@ const ids = navLinks.map(([id]) => id);
 
 export default function Header({ open, setOpen }) {
   const active = useActiveSection(ids);
-  const mobile = useMediaQuery('(max-width: 1000px)');
+  const mobile = useMediaQuery('(max-width: 1080px)');
   const [scrolled, setScrolled] = useState(false);
   const header = useRef(null);
   const toggle = useRef(null);
@@ -34,7 +34,7 @@ export default function Header({ open, setOpen }) {
 
   return (
     <header ref={header} className={`site-header${scrolled ? ' scrolled' : ''}${open ? ' open' : ''}`}>
-      <a className="brand" href="#home" onClick={close}>Kannan C<span aria-hidden="true">.</span></a>
+      <a className="brand" href="#home" onClick={close} aria-label="Kannan C, back to top">KANNAN<span>.EXE</span></a>
       <nav aria-label="Primary">
         <button ref={toggle} className="menu-toggle" type="button" aria-expanded={open} aria-controls="navList" onClick={() => setOpen(!open)}>
           <span className="sr-only">Menu</span><i /><i />

@@ -1,47 +1,36 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useScroll } from 'framer-motion';
+import Title from './Title.jsx';
 import { milestones } from '../data/content.js';
 import { asset } from '../data/site.js';
-import { useMediaQuery } from '../hooks/useMediaQuery.js';
 
-/* A timeline that travels sideways as you scroll on larger screens, and stacks on small ones. */
+/* An editorial timeline: a line fills as you read down, and each chapter's word slides in. */
 export default function Path() {
-  const section = useRef(null);
-  const rail = useRef(null);
-  const [distance, setDistance] = useState(0);
-  const pinned = useMediaQuery('(min-width: 900px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)');
-  const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end end'] });
-  const x = useTransform(scrollYProgress, [0.05, 0.95], [0, -distance]);
-
-  useEffect(() => {
-    if (!pinned) return undefined;
-    const measure = () => setDistance(Math.max(0, rail.current.scrollWidth - document.documentElement.clientWidth));
-    measure();
-    const sizes = new ResizeObserver(measure);
-    sizes.observe(rail.current);
-    window.addEventListener('resize', measure);
-    return () => { sizes.disconnect(); window.removeEventListener('resize', measure); };
-  }, [pinned]);
+  const list = useRef(null);
+  const { scrollYProgress } = useScroll({ target: list, offset: ['start 0.75', 'end 0.6'] });
 
   return (
-    <section ref={section} className={`path${pinned ? ' pinned' : ''}`} id="journey" aria-labelledby="journeyTitle" style={pinned ? { height: `calc(100vh + ${distance}px)` } : undefined}>
-      <div className="path-view">
-        <div className="wrap">
-          <h2 id="journeyTitle" className="title">The path here</h2>
-          <p className="intro">Degree, technical training, a workshop, an internship, then full-time development.</p>
+    <section className="path" id="journey" aria-labelledby="journeyTitle">
+      <div className="wrap">
+        <Title id="journeyTitle">The path here</Title>
+        <p className="intro">Degree, technical training, a workshop, an internship, then full-time development.</p>
+        <div className="timeline" ref={list}>
+          <motion.i className="timeline-fill" aria-hidden="true" style={{ scaleY: scrollYProgress }} />
+          <ol>
+            {milestones.map((m) => (
+              <li key={m.title} className={`stop stop-${m.kind}`}>
+                <motion.p className="stop-when" initial={{ x: '-12%', opacity: 0 }} whileInView={{ x: '0%', opacity: 1 }} viewport={{ once: true, amount: 0.6 }} transition={{ duration: 0.7, ease: [0.7, 0, 0.2, 1] }}>{m.when}</motion.p>
+                <div>
+                  <p className="stop-label">{m.label}</p>
+                  <h3>{m.title}</h3>
+                  {m.place && <p className="stop-place">{m.place}</p>}
+                  <p className="stop-text">{m.text}</p>
+                  {m.certificate && <a className="arrow-link" href={asset(m.certificate)} target="_blank" rel="noopener noreferrer">View certificate</a>}
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
-        <motion.ol ref={rail} style={{ x: pinned ? x : 0 }}>
-          {milestones.map((m) => (
-            <li key={m.title} className={`stop stop-${m.kind}`}>
-              <p className="stop-when">{m.when}</p>
-              <p className="stop-label">{m.label}</p>
-              <h3>{m.title}</h3>
-              {m.place && <p className="stop-place">{m.place}</p>}
-              <p className="stop-text">{m.text}</p>
-              {m.certificate && <a className="arrow-link" href={asset(m.certificate)} target="_blank" rel="noopener noreferrer">View certificate</a>}
-            </li>
-          ))}
-        </motion.ol>
       </div>
     </section>
   );

@@ -27,6 +27,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <IconSprite />
+      <div className="boot" aria-hidden="true"><p>KANNAN.EXE</p><i /></div>
       <Cursor />
       <a className="skip-link" href="#main">Skip to content</a>
       <motion.div className="progress" aria-hidden="true" style={{ scaleX: scrollYProgress }} />

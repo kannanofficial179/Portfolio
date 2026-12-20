@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Reveal from './Reveal.jsx';
+import Title from './Title.jsx';
 import { certificateCategories, certificates } from '../data/content.js';
 import { asset, site } from '../data/site.js';
 
@@ -30,7 +31,7 @@ export default function Credentials() {
   return (
     <section className="credentials" id="credentials" aria-labelledby="credTitle">
       <div className="wrap">
-        <Reveal as="h2" id="credTitle" className="title">Education &amp; certifications</Reveal>
+        <Title id="credTitle">Education &amp; certifications</Title>
         <Reveal className="degree">
           <p className="degree-name">Bachelor of Computer Applications</p>
           <p>{site.institution}{site.graduation && `, ${site.graduation}`}</p>
