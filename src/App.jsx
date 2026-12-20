@@ -10,6 +10,7 @@ import Path from './components/Path.jsx';
 import Matrix from './components/Matrix.jsx';
 import Credentials from './components/Credentials.jsx';
 import Reach from './components/Reach.jsx';
+import FlightGuide from './components/FlightGuide.jsx';
 import { IconSprite } from './components/Icon.jsx';
 
 export default function App() {
@@ -32,14 +33,15 @@ export default function App() {
       <a className="skip-link" href="#main">Skip to content</a>
       <motion.div className="progress" aria-hidden="true" style={{ scaleX: scrollYProgress }} />
       <Header open={menuOpen} setOpen={setMenuOpen} />
+      <FlightGuide />
       <main id="main" tabIndex={-1} inert={menuOpen}>
         <Signature />
         <About />
         <Build />
         <AiFlow />
-        <Path />
         <Matrix />
         <Credentials />
+        <Path />
         <Reach notify={notify} />
       </main>
       <footer className="footer" inert={menuOpen}>

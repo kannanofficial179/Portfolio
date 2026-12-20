@@ -5,7 +5,7 @@ export const site = {
   github: 'https://github.com/kannanofficial179',
   linkedin: 'https://www.linkedin.com/in/kannan-c-developer/',
 
-  photo: '',        // e.g. 'assets/profile.jpg' (file in public/assets). Empty keeps the KC monogram.
+  photo: 'assets/profile.webp', // portrait in the About section; '' hides it.
   institution: 'Mahendra Arts & Science College (Autonomous)',
   graduation: '',   // e.g. '2023 – 2026'
   resume: ''        // e.g. 'assets/resume.pdf' (put the file in public/assets). Empty hides the button.

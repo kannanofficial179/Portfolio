@@ -3,27 +3,32 @@ import { motion } from 'framer-motion';
 import Viewer from './Viewer.jsx';
 import ComingSoon from './ComingSoon.jsx';
 import Title from './Title.jsx';
-import Icon from './Icon.jsx';
 import AreaArt from './AreaArt.jsx';
 import Tilt from './Tilt.jsx';
-import { areas, personal, plannedIdeas } from '../data/content.js';
+import { areas, builtExperiments, personal, plannedIdeas, projects } from '../data/content.js';
 import { asset } from '../data/site.js';
 import { useSideScroll } from '../hooks/useSideScroll.js';
 
-const names = [...areas.map((a) => a.title), personal.name];
+const names = [...areas.map((a) => a.title), ...projects.map((p) => p.name), personal.name];
 const inView = { initial: 'off', whileInView: 'on', viewport: { amount: 0.45 } };
 
 export default function Build() {
   const { section, rail, pinned, index, goTo, x, height, onScroll } = useSideScroll();
   const [open, setOpen] = useState(null);
   const exhibits = areas.map((a) => ({ title: a.title, sub: 'Illustrative mockup, not a company screen', node: <AreaArt id={a.id} /> }));
+  // Where each project's screens start in the viewer.
+  const first = projects.map((project) => {
+    const at = exhibits.length;
+    for (const s of project.shots) exhibits.push({ title: `${project.name}: ${s.title}`, sub: 'A screen from my own project', node: <img src={asset(s.src)} alt={s.title} width={s.width} height={s.height} /> });
+    return at;
+  });
   const show = (i) => (e) => { if (pinned && e.target.matches(':focus-visible')) goTo(i); };
 
   return (
     <section className="build" id="work" aria-labelledby="workTitle">
       <div className="wrap build-head">
         <Title id="workTitle">What I work on</Title>
-        <p className="intro">My professional contributions at SKM, described by area, then a project of my own. Company systems, screens and data stay private, so the mockups are illustrative.</p>
+        <p className="intro">My professional contributions at SKM, described by area, then projects of my own. Company systems, screens and data stay private, so the mockups are illustrative.</p>
       </div>
 
       <div ref={section} className={`side${pinned ? ' pinned' : ''}`} style={{ height }}>
@@ -45,7 +50,30 @@ export default function Build() {
                 </Tilt>
               </motion.li>
             ))}
-            <li className="spread spread-own" onFocus={() => pinned && goTo(areas.length)}>
+            {projects.map((project, p) => (
+              <li key={project.name} data-mine={project.name === 'Hobbay' || undefined} className={`spread spread-${p ? 0 : 2}`} onFocus={show(areas.length + p)}>
+                <h3><span className="kind">Personal project</span>{project.name}</h3>
+                <dl>
+                  <div><dt>Problem</dt><dd>{project.problem}</dd></div>
+                  <div><dt>Solution</dt><dd>{project.solution}</dd></div>
+                  <div><dt>My contribution</dt><dd>{project.part}</dd></div>
+                  <div><dt>Technology</dt><dd><ul className="tech">{project.tech.map((t) => <li key={t}>{t}</li>)}</ul></dd></div>
+                </dl>
+                <figure className={`screens${project.shots.every((s) => s.width > s.height) ? ' wide' : ''}`}>
+                  <div>
+                    {project.shots.map((s, i) => (
+                      <button type="button" key={s.src} onClick={() => setOpen(first[p] + i)} aria-label={`Enlarge: ${project.name}, ${s.title}`}>
+                        <img src={asset(s.src)} alt="" width={s.width} height={s.height} loading="lazy" />
+                      </button>
+                    ))}
+                  </div>
+                  <figcaption>
+                    <span className="status-live">{project.status}</span>
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+            <li className="spread spread-own" onFocus={() => pinned && goTo(areas.length + projects.length)}>
               <h3><span className="kind">Personal project</span>{personal.name}</h3>
               <dl>
                 <div><dt>Problem</dt><dd>{personal.problem}</dd></div>
@@ -58,7 +86,6 @@ export default function Build() {
                 <img src={asset('assets/og-image.png')} alt="The opening screen of this portfolio" width="1200" height="630" loading="lazy" />
                 <figcaption>
                   <span className="status-live">{personal.status}</span>
-                  <a className="arrow-link" href={personal.code} target="_blank" rel="noopener noreferrer"><Icon name="github" />View the code</a>
                 </figcaption>
               </figure>
             </li>
@@ -80,7 +107,7 @@ export default function Build() {
           <h3>AI experiments</h3>
           <div>
             <p className="label">Built so far</p>
-            <p>None yet. An experiment appears here once it runs.</p>
+            <ul>{builtExperiments.map((item) => <li key={item}>{item}</li>)}</ul>
           </div>
           <div>
             <p className="label">Planned ideas</p>

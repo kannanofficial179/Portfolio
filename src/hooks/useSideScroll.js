@@ -2,14 +2,15 @@ import { useEffect, useRef, useState } from 'react';
 import { useMotionValueEvent, useScroll, useTransform } from 'framer-motion';
 import { useMediaQuery } from './useMediaQuery.js';
 
-/* A row of panels that moves sideways as the page scrolls. On small screens, or with reduced
-   motion, the same row is an ordinary swipeable strip. */
+/* A row of panels that moves sideways as the page scrolls. On small screens the same row is an
+   ordinary swipeable strip. It stays on with reduced motion: the panels only move as far as the
+   visitor scrolls, and the owner wants this behaviour on machines with animations turned off. */
 export function useSideScroll() {
   const section = useRef(null);
   const rail = useRef(null);
   const [distance, setDistance] = useState(0);
   const [index, setIndex] = useState(0);
-  const pinned = useMediaQuery('(min-width: 960px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)');
+  const pinned = useMediaQuery('(min-width: 960px) and (min-height: 600px)');
   const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end end'] });
   const x = useTransform(scrollYProgress, [0, 1], [0, -distance]);
 

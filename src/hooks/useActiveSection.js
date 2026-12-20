@@ -7,7 +7,7 @@ export function useActiveSection(ids) {
     let frame = 0;
     const measure = () => {
       frame = 0;
-      const limit = Math.min(window.innerHeight * 0.3, 220);
+      const limit = window.innerHeight * 0.5; // the section filling the middle of the screen
       let found = '';
       for (const id of ids) {
         if (document.getElementById(id).getBoundingClientRect().top <= limit) found = id;

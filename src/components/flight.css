@@ -1,0 +1,120 @@
+/* The flying guide robot. It never takes pointer events. */
+.guide { --cyan: #59f0ff; position: fixed; z-index: 55; top: 0; left: 0; width: 0; height: 0; pointer-events: none; }
+.guide .body { position: absolute; top: 0; left: 0; width: 96px; height: 120px; transform-origin: 0 0; }
+.lean, .hover { width: 100%; height: 100%; }
+.wake { position: absolute; left: 22%; right: 22%; top: 65%; height: 70%; background: radial-gradient(closest-side, rgba(255, 154, 46, .9), rgba(47, 75, 255, .5) 55%, transparent); filter: blur(5px); }
+.say-at { position: absolute; top: 0; left: 0; }
+.say { position: absolute; bottom: 10px; left: 0; translate: -50% 0; display: flex; flex-direction: column; width: max-content; max-width: 156px; margin: 0; padding: .35rem .65rem; border-radius: 9px; background: #fff; color: #33363f; box-shadow: 0 3px 10px rgba(0, 0, 0, .45); font: 600 .7rem/1.25 var(--body); text-align: center; white-space: nowrap; }
+.say::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -6px; border: 6px solid transparent; border-bottom: 0; border-top-color: #fff; }
+.say strong { color: #000; font-size: .8rem; }
+:root:has(.site-header.open) .guide { display: none; }
+
+/* ---------- Robot ---------- */
+.bot { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .55)) drop-shadow(0 0 9px rgba(47, 75, 255, .55)); }
+.bot .eyes { filter: drop-shadow(0 0 4px var(--cyan)); transition: translate .3s; }
+.bot .eyes ellipse { fill: var(--cyan); transform-box: fill-box; transform-origin: center; }
+.bot .eyes-happy { fill: none; stroke: var(--cyan); stroke-width: 4.5; stroke-linecap: round; opacity: 0; }
+.bot .core { filter: drop-shadow(0 0 4px #ff4d1f); }
+.bot .arm { transition: rotate .4s var(--snap), translate .4s var(--snap); }
+.bot .arm-l { transform-origin: 38px 85px; }
+.bot .arm-r { transform-origin: 82px 85px; }
+.bot .leg-l { transform-origin: 49px 112px; rotate: 6deg; }
+.bot .leg-r { transform-origin: 71px 112px; rotate: -6deg; }
+.bot .react { opacity: 0; transition: opacity .3s; }
+.bot text { font: 900 12px var(--display); fill: #000; }
+.bot .holo-text { fill: #fff; }
+.pose-ai .react-ai, .pose-skills .react-skills, .pose-credentials .react-credentials, .pose-journey .react-journey { opacity: 1; }
+.pose-about .eyes-open, .pose-credentials .eyes-open, .pose-contact .eyes-open, .pose-solved .eyes-open { opacity: 0; }
+.pose-about .eyes-happy, .pose-credentials .eyes-happy, .pose-contact .eyes-happy, .pose-solved .eyes-happy { opacity: 1; }
+.pose-think .react-think, .pose-solved .react-solved { opacity: 1; }
+.pose-think .arm-l { opacity: 0; }
+.bot .tile { fill: #ff4d1f; }
+.pose-work .arm-l { rotate: 95deg; translate: -4px 0; }
+.pose-work .eyes { translate: -5px 0; }
+.pose-ai .eyes { translate: 3px -3px; }
+.pose-journey .eyes { translate: 0 4px; }
+
+/* ---------- Motion ----------
+   Kept on with reduced motion because the site owner asked for a robot that always flies;
+   !important is what gets past the site's reduced-motion rule. */
+.guide .hover { animation: bot-hover 2.6s ease-in-out infinite !important; }
+.guide .flame { animation: bot-flame .16s ease-in-out infinite alternate !important; }
+.guide .core { animation: bot-glow 2.4s ease-in-out infinite !important; }
+.guide .leg-l { animation: bot-kick 1.3s ease-in-out infinite alternate !important; }
+.guide .leg-r { animation: bot-kick 1.3s ease-in-out -.9s infinite alternate-reverse !important; }
+.guide .eyes-open ellipse { animation: bot-blink 4s infinite !important; }
+/* A greeting or a cheer lasts a few seconds, then the arms come back down. */
+.guide .pose-home .arm-r, .guide .pose-contact .arm-r, .guide .pose-about .arm-r { animation: bot-wave .4s ease-in-out .2s 6 alternate !important; }
+.guide .pose-credentials .arm-l, .guide .pose-solved .arm-l { animation: bot-cheer-l .5s ease-in-out 4 alternate !important; }
+.guide .pose-credentials .arm-r, .guide .pose-solved .arm-r { animation: bot-cheer-r .5s ease-in-out 4 alternate !important; }
+.guide .pose-think .tile { animation: bot-solve 1.17s steps(1) infinite !important; animation-delay: var(--delay) !important; }
+@keyframes bot-cheer-l { to { rotate: 130deg; } }
+@keyframes bot-cheer-r { to { rotate: -130deg; } }
+@keyframes bot-solve { 0% { fill: #ff4d1f; } 33% { fill: #2f4bff; } 66% { fill: #f1eee6; } }
+.guide .sweep { animation: bot-sweep 1.1s ease-in-out infinite alternate !important; }
+.guide .spark { animation: bot-spark .7s ease-in-out infinite alternate !important; }
+.guide .react-ai, .guide .react-journey { animation: bot-hover 1.6s ease-in-out infinite !important; }
+@keyframes bot-hover { 50% { translate: 0 -7px; } }
+@keyframes bot-flame { from { transform: scale(.85, .65); opacity: .85; } to { transform: scale(1.1, 1.18); } }
+@keyframes bot-glow { 50% { opacity: .55; } }
+@keyframes bot-kick { from { rotate: 12deg; } to { rotate: -8deg; } }
+@keyframes bot-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+@keyframes bot-wave { 0% { rotate: -95deg; } 100% { rotate: -145deg; } }
+@keyframes bot-sweep { from { translate: 0 -16px; } to { translate: 0 14px; } }
+@keyframes bot-spark { from { scale: .3; opacity: .3; } to { scale: 1.2; opacity: 1; } }
+
+/* Watching the section: eyes toward the page, and in Projects the arm on that side points. */
+.guide.look-left .eyes { translate: -4px 0; }
+.guide.look-right .eyes { translate: 4px 0; }
+.guide.look-right .pose-work .arm-l { rotate: none; translate: none; }
+.guide.look-right .pose-work .arm-r { rotate: -95deg; translate: 4px 0; }
+.guide .pose-think .eyes { translate: 3px -5px; }
+
+/* Landed: engine off, standing still, waving. */
+.bot .flame { transition: opacity .2s; }
+.guide.landed .flame { animation: none !important; opacity: 0; }
+.guide.landed .hover, .guide.landed .leg-l, .guide.landed .leg-r { animation: none !important; }
+.guide.landed .hover { animation: bot-touch .45s ease-out !important; }
+.guide.landed .wake { display: none; }
+/* Take-off: full thrust. */
+.guide.launch .flame { animation: bot-thrust .12s linear infinite alternate !important; }
+.guide.launch .wake { opacity: 1 !important; }
+@keyframes bot-touch { 0% { scale: 1.1 .88; translate: 0 7px; } 60% { scale: .96 1.04; translate: 0 -2px; } }
+@keyframes bot-thrust { from { transform: scale(1.15, 1.5); } to { transform: scale(1.35, 1.95); } }
+
+/* ---------- Handling it ---------- */
+.guide .grip { position: absolute; top: 0; left: 0; width: 96px; height: 120px; transform-origin: 0 0; pointer-events: auto; touch-action: none; cursor: grab; -webkit-user-select: none; user-select: none; }
+.guide.crossing .grip { pointer-events: none; }
+.guide.held { z-index: 105; }
+.guide.held .grip { cursor: grabbing; }
+
+/* ---------- Faces ---------- */
+.bot .face { opacity: 0; }
+.bot .mouth { fill: none; stroke: #59f0ff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.bot .mouth-grin, .bot .mouth-oh { fill: #59f0ff; }
+.bot .swirl { fill: none; stroke: #59f0ff; stroke-width: 2.2; stroke-linecap: round; }
+.pose-home .mouth-smile, .pose-about .mouth-smile, .pose-work .mouth-smile, .pose-contact .mouth-grin, .pose-journey .mouth-smile,
+.pose-ai .mouth-oh, .pose-skills .mouth-flat, .pose-think .mouth-flat, .pose-credentials .mouth-grin, .pose-solved .mouth-grin { opacity: 1; }
+.pose-skills .eyes-open { transform: scaleY(.5); transform-origin: 60px 49px; }
+
+.guide.face-curious .mouth, .guide.face-oh .mouth, .guide.face-dizzy .mouth, .guide.face-phew .mouth, .guide.face-giggle .mouth { opacity: 0; }
+.guide.face-oh .eyes-open, .guide.face-oh .eyes-happy, .guide.face-dizzy .eyes-open, .guide.face-dizzy .eyes-happy { opacity: 0; }
+.guide.face-oh .eyes-wide, .guide.face-oh .mouth-oh, .guide.face-dizzy .eyes-dizzy, .guide.face-dizzy .mouth-wavy { opacity: 1; }
+.guide.face-curious .eyes-open { opacity: 1; }
+.guide.face-curious .eyes-happy { opacity: 0; }
+.guide.face-curious .mouth-smile { opacity: 1; }
+.guide.face-phew .eyes-open, .guide.face-giggle .eyes-open { opacity: 0; }
+.guide.face-phew .eyes-happy, .guide.face-giggle .eyes-happy { opacity: 1; }
+.guide.face-phew .mouth-smile, .guide.face-giggle .mouth-grin { opacity: 1; }
+
+.guide.face-dizzy .swirl { animation: bot-swirl .5s linear infinite !important; }
+.guide.face-dizzy .hover { animation: bot-wobble .6s ease-in-out infinite !important; }
+.guide.held .bot .arm-l { animation: bot-cheer-l .18s ease-in-out infinite alternate !important; }
+.guide.held .bot .arm-r { animation: bot-cheer-r .18s ease-in-out infinite alternate !important; }
+.guide.held .bot .leg { animation-duration: .22s !important; }
+.guide.face-giggle .hover { animation: bot-giggle .18s ease-in-out infinite alternate !important; }
+@keyframes bot-swirl { to { rotate: 360deg; } }
+@keyframes bot-wobble { 0%, 100% { rotate: -12deg; } 50% { rotate: 12deg; } }
+@keyframes bot-giggle { from { rotate: -6deg; } to { rotate: 6deg; } }
+
+@media print { .guide { display: none; } }

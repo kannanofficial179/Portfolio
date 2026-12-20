@@ -1,14 +1,46 @@
-export const navLinks = [['about', 'About'], ['work', 'Work'], ['ai', 'AI'], ['journey', 'Journey'], ['skills', 'Skills'], ['credentials', 'Credentials'], ['contact', 'Contact']];
+export const navLinks = [['about', 'About'], ['work', 'Work'], ['ai', 'AI'], ['skills', 'Skills'], ['credentials', 'Credentials'], ['journey', 'Journey'], ['contact', 'Contact']];
 
 /* Areas of work at SKM, described generally. Do not name internal projects or add company data. */
 export const areas = [
   { id: 'apps', title: 'Internal business applications', need: 'Everyday operational work needs tools that match how people actually do it.', part: 'I help develop features for internal applications.', tech: ['JavaScript', 'MongoDB'] },
-  { id: 'transport', title: 'Transport management', need: 'Trips and transport records have to be organised and easy to find.', part: 'I work on transport management features.', tech: ['REST APIs', 'MongoDB'] },
   { id: 'interface', title: 'Dashboards and interfaces', need: 'A screen should answer a question quickly, without training.', part: 'I improve dashboards and user interfaces.', tech: ['HTML', 'CSS', 'JavaScript'] },
   { id: 'api', title: 'API integrations', need: 'Separate applications and services have to share information reliably.', part: 'I connect them through REST APIs.', tech: ['REST APIs', 'Node.js', 'Postman'] },
-  { id: 'testing', title: 'Testing and debugging', need: 'A fix only counts once the problem can no longer be reproduced.', part: 'I test, trace causes and verify fixes.', tech: ['Postman'] },
-  { id: 'gps', title: 'GPS and vehicle tracking', need: 'Location information is only useful when it is timely and clear.', part: 'I contribute to location and tracking features.', tech: ['GPS', 'REST APIs'] }
+  { id: 'testing', title: 'Testing and debugging', need: 'A fix only counts once the problem can no longer be reproduced.', part: 'I test, trace causes and verify fixes.', tech: ['Postman'] }
 ];
+
+export const hobbay = {
+  name: 'Hobbay',
+  status: 'Personal project',
+  problem: 'Tasks, notes, music, games and practice usually live in separate apps.',
+  solution: 'One installable web app that runs mostly on your own device, with an assistant, everyday tools, brain-training games and chess against Stockfish.',
+  part: 'I decide what it does and publish it. The code was built with an AI coding assistant.',
+  tech: ['React', 'TypeScript', 'Vite', 'Stockfish', 'Firebase'],
+  // Screens captured with a test account. The first one is a desktop screen, the rest are phone screens.
+  shots: [
+    { src: 'assets/hobbay/home.webp', width: 1280, height: 800, title: 'The home page' },
+    { src: 'assets/hobbay/chess.webp', width: 360, height: 780, title: 'A chess game against Stockfish' },
+    { src: 'assets/hobbay/levels.webp', width: 360, height: 780, title: 'Choosing a chess difficulty' },
+    { src: 'assets/hobbay/assistant.webp', width: 360, height: 780, title: 'The assistant creating an image' }
+  ]
+};
+
+export const nebula = {
+  name: 'Nebula Vision',
+  status: 'Personal experiment',
+  problem: 'Voice assistants usually rely on the cloud and can’t see what is in front of you.',
+  solution: 'A voice assistant for a PC that holds a conversation, recognises objects through the webcam and searches your documents, using a local AI model.',
+  part: 'I decide what it does and put it together. The code was built with an AI coding assistant.',
+  tech: ['React', 'Node.js', 'Python', 'TensorFlow.js', 'Ollama'],
+  shots: [
+    { src: 'assets/nebula/parts.webp', width: 1236, height: 597, title: 'Labelling the parts of a tree when asked' },
+    { src: 'assets/nebula/chart.webp', width: 852, height: 585, title: 'Drawing a bar chart from a request' },
+    { src: 'assets/nebula/map.webp', width: 1078, height: 606, title: 'Showing a city on a map (map data © OpenStreetMap contributors)' },
+    { src: 'assets/nebula/start.webp', width: 960, height: 630, title: 'The opening screen' }
+  ]
+};
+
+/* Personal projects shown after the areas of work, in this order. */
+export const projects = [hobbay, nebula];
 
 export const personal = {
   name: 'This portfolio',
@@ -16,11 +48,11 @@ export const personal = {
   problem: 'A résumé lists skills but does not show them, or say which ones are still being learned.',
   solution: 'A fast static site that shows my work, training and credentials, with learning clearly marked.',
   part: 'I set the brief and content and publish it. The code was built with an AI coding assistant.',
-  tech: ['React', 'Vite', 'Framer Motion', 'GitHub Actions'],
-  code: 'https://github.com/kannanofficial179/Portfolio'
+  tech: ['React', 'Vite', 'Framer Motion', 'GitHub Actions']
 };
 
-export const plannedIdeas = ['Personal AI assistant', 'RAG document assistant', 'Business knowledge assistant', 'Intelligent workflow automation', 'Context-aware chatbot', 'Data analysis assistant'];
+export const builtExperiments = ['Nebula Vision, a local voice and vision assistant'];
+export const plannedIdeas = ['RAG document assistant', 'Business knowledge assistant', 'Intelligent workflow automation', 'Context-aware chatbot', 'Data analysis assistant'];
 
 /* The path a question takes through a retrieval-augmented system. */
 export const flow = [
@@ -64,7 +96,7 @@ export const milestones = [
   { kind: 'training', when: 'Training', label: 'Cyber security', title: 'Internship Training in Cyber Security', place: 'Training Trains Software Technologies & Institute, Erode', text: 'Fundamental concepts of cyber security.', certificate: 'assets/certs/cyber-security.webp' },
   { kind: 'workshop', when: 'Workshop', label: 'Technical', title: 'Technical workshop', place: '', text: 'A technical workshop.' },
   { kind: 'work', when: 'Internship', label: 'Software', title: 'Software internship', place: 'SKM Egg Products Export (India) Ltd.', text: 'An internship, before joining full time.' },
-  { kind: 'now', when: 'Now', label: 'Since August 2026', title: 'Software Developer', place: 'SKM Egg Products Export (India) Ltd.', text: 'Full-time role working on internal business software, APIs and testing.' }
+  { kind: 'now', when: 'Now', label: 'Since August 2026', title: 'Full-Stack Developer', place: 'SKM Egg Products Export (India) Ltd.', text: 'Full-time role working on internal business software, APIs and testing.' }
 ];
 
 export const strengths = ['Logical thinking', 'Analytical thinking', 'Critical thinking', 'Creative thinking', 'Problem-solving', 'Quick learning', 'Adaptability', 'Decision-making', 'Attention to detail', 'Continuous learning', 'Team collaboration', 'Technical research'];

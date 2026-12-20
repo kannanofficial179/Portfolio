@@ -40,19 +40,6 @@ const art = {
     </Frame>,
     float: <><Card x={296} y={216} w={164} h={86} /><T x={310} y={236}>New request</T><R x={310} y={246} w={136} h={16} c="well" /><R x={310} y={272} w={62} h={18} c="hot" /></>
   },
-  transport: {
-    body: <Frame title="Trips">
-      <Card x={76} y={46} w={236} h={262} />
-      {[0, 1, 2, 3, 4].map((i) => <R key={i} x={76} y={82 + i * 48} w={236} h={1} c="rule" />)}
-      {[0, 1, 2].map((i) => <R key={i} x={122 + i * 66} y={46} w={1} h={262} c="rule" />)}
-      <Path d="M100 280V226H190V130H268V80" />
-      <R x={93} y={273} w={14} h={14} c="bone" /><R x={183} y={172} w={14} h={14} c="blue" /><R x={261} y={73} w={14} h={14} c="hot" />
-      {[0, 1, 2, 3].map((i) => (
-        <g key={i}><Card x={324} y={46 + i * 68} w={144} h={58} /><T x={336} y={66 + i * 68} c="sub">{['Scheduled', 'On the way', 'Arrived', 'Scheduled'][i]}</T><R x={336} y={74 + i * 68} w={100} h={5} /><Grow x={336} y={86 + i * 68} w={[40, 82, 120, 24][i]} h={6} c={['mute', 'hot', 'ok', 'mute'][i]} from="left" i={i} /></g>
-      ))}
-    </Frame>,
-    float: <><Card x={178} y={196} w={130} h={52} /><T x={190} y={216}>Next stop</T><R x={190} y={226} w={92} h={7} c="hot" /></>
-  },
   interface: {
     body: <Frame title="Overview">
       {['Open', 'Today', 'Closed'].map((name, i) => (
@@ -92,17 +79,6 @@ const art = {
       {[0, 1, 2, 3, 4, 5].map((i) => <R key={i} x={350 + (i % 3) * 8} y={192 + i * 18} w={[92, 70, 84, 58, 96, 66][i]} h={6} c={i === 3 ? 'hot' : 'mute'} />)}
     </Frame>,
     float: <><Card x={200} y={214} w={180} h={58} /><T x={214} y={236}>1 issue to trace</T><R x={214} y={248} w={122} h={8} c="hot" /></>
-  },
-  gps: {
-    body: <Frame title="Live map">
-      <R x={64} y={34} w={416} h={286} c="map" r={0} />
-      {[0, 1, 2, 3, 4, 5].map((i) => <path key={i} d={`M64 ${62 + i * 48}C180 ${30 + i * 52} 320 ${104 + i * 40} 480 ${54 + i * 50}`} className="line road" />)}
-      {[0, 1, 2, 3].map((i) => <path key={i} d={`M${112 + i * 104} 34C${80 + i * 110} 130 ${160 + i * 96} 220 ${108 + i * 108} 320`} className="line road" />)}
-      <Path d="M96 276C150 250 160 180 226 176S310 190 330 130 390 96 420 80" />
-      <circle cx={420} cy={80} r={22} className="pulse" /><circle cx={420} cy={80} r={8} className="hot" />
-      <circle cx={226} cy={176} r={7} className="bone" /><circle cx={96} cy={276} r={7} className="blue" />
-    </Frame>,
-    float: <><Card x={292} y={214} w={170} h={88} /><T x={306} y={236}>Vehicle</T><R x={306} y={246} w={12} h={12} c="ok" /><T x={326} y={256} c="sub">Moving</T><R x={306} y={270} w={138} h={6} /><R x={306} y={284} w={96} h={6} /></>
   }
 };
 

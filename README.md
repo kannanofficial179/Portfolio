@@ -66,7 +66,7 @@ The site names your employer and describes your work by general area, without na
 ## Accessibility and performance
 
 - Semantic landmarks, skip link, visible keyboard focus, labelled controls.
-- With "reduce motion" enabled, movement and scroll-driven sections are turned off.
+- With "reduce motion" enabled, animations are turned off; the work panels still move sideways with scrolling.
 - The 3D scenes load separately, draw only while on screen, and show a flat fallback without WebGL.
 - The page is pre-rendered, so text is readable without JavaScript.
 
