@@ -8,6 +8,7 @@ export function mountCore(canvas) {
   const group = new Group();
   const blocks = [];
   const pointer = { x: 0, y: 0, near: 0 };
+  const lean = { x: 0, y: 0, near: 0 }; // the pointer, eased, so the object follows gently
   const spin = { x: 0.55, y: -0.7, vx: 0, vy: 0 };
   let drag = null, open = 2.4;
 
@@ -15,7 +16,9 @@ export function mountCore(canvas) {
     distance: 13,
     onFrame({ delta, time, still }) {
       const scrolled = Math.min(1, window.scrollY / window.innerHeight);
-      const target = still ? 0.12 : 0.1 + pointer.near * 0.55 + scrolled * 1.8;
+      const ease = Math.min(1, delta * 4);
+      for (const k in lean) lean[k] += (pointer[k] - lean[k]) * ease;
+      const target = still ? 0.12 : 0.1 + lean.near * 0.32 + scrolled * 1.8;
       open = still ? target : open + (target - open) * Math.min(1, delta * 3.5);
       if (!drag) {
         spin.y += spin.vy + (still ? 0 : delta * 0.18);
@@ -23,7 +26,7 @@ export function mountCore(canvas) {
         spin.vx *= 0.94;
         spin.vy *= 0.94;
       }
-      group.rotation.set(spin.x + pointer.y * 0.25, spin.y + pointer.x * 0.35, 0);
+      group.rotation.set(spin.x + lean.y * 0.22, spin.y + lean.x * 0.3, 0);
       for (const b of blocks) {
         const wave = still ? 0 : Math.sin(time * 1.4 + b.phase) * 0.035 * (1 + open);
         b.mesh.position.copy(b.home).multiplyScalar(1 + open * b.reach + wave);

@@ -38,7 +38,8 @@ function Neural({ concept, setConcept }) {
       <canvas ref={canvas} data-node={node} aria-hidden="true" />
       <div role="group" aria-label="Concept map">
         {nodes.map((label, i) => (
-          <button type="button" key={label} ref={(el) => { labels.current[i] = el; }} aria-pressed={node === i} onClick={() => setConcept(lead[i])}>{label}</button>
+          <button type="button" key={label} ref={(el) => { labels.current[i] = el; }} aria-pressed={node === i} onClick={() => setConcept(lead[i])}
+            onPointerEnter={() => scene.current?.hover(i)} onPointerLeave={() => scene.current?.hover(-1)} onFocus={() => scene.current?.hover(i)} onBlur={() => scene.current?.hover(-1)}>{label}</button>
         ))}
       </div>
     </div>

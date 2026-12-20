@@ -37,11 +37,11 @@ export default function Matrix() {
           </thead>
           <tbody>
             {skillCategories.map((c) => (
-              <tr key={c} className={category !== 'All' && category !== c ? 'dim' : ''}>
-                <th scope="row">{c}</th>
+              <tr key={c} className={category === 'All' ? '' : category === c ? 'on' : 'dim'}>
+                <th scope="row"><button type="button" aria-pressed={category === c} onClick={() => setCategory(category === c ? 'All' : c)}>{c}</button></th>
                 {Object.keys(levels).map((key) => (
                   <td key={key}>
-                    <ul>{skills.filter((s) => s.category === c && s.level === key).map((s) => <li key={s.name} className={`chip lv-${key}${lit(s) ? '' : ' dim'}`}>{s.name}</li>)}</ul>
+                    <ul>{skills.filter((s) => s.category === c && s.level === key).map((s, i) => <li key={s.name} style={{ '--i': i }} className={`chip lv-${key}${lit(s) ? '' : ' dim'}`}>{s.name}</li>)}</ul>
                   </td>
                 ))}
               </tr>

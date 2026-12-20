@@ -18,16 +18,16 @@ export default function Path() {
           <motion.i className="timeline-fill" aria-hidden="true" style={{ scaleY: scrollYProgress }} />
           <ol>
             {milestones.map((m) => (
-              <li key={m.title} className={`stop stop-${m.kind}`}>
-                <motion.p className="stop-when" initial={{ x: '-12%', opacity: 0 }} whileInView={{ x: '0%', opacity: 1 }} viewport={{ once: true, amount: 0.6 }} transition={{ duration: 0.7, ease: [0.7, 0, 0.2, 1] }}>{m.when}</motion.p>
-                <div>
+              <motion.li key={m.title} className={`stop stop-${m.kind}`} initial="off" whileInView="on" viewport={{ once: true, amount: 0.35 }}>
+                <motion.p className="stop-when" variants={{ off: { clipPath: 'inset(0 100% 0 0)' }, on: { clipPath: 'inset(0 0% 0 0)' } }} transition={{ duration: 0.8, ease: [0.7, 0, 0.2, 1] }}>{m.when}</motion.p>
+                <motion.div className="stop-body" variants={{ off: { y: 28, opacity: 0 }, on: { y: 0, opacity: 1 } }} transition={{ duration: 0.6, delay: 0.15, ease: [0.7, 0, 0.2, 1] }}>
                   <p className="stop-label">{m.label}</p>
                   <h3>{m.title}</h3>
                   {m.place && <p className="stop-place">{m.place}</p>}
                   <p className="stop-text">{m.text}</p>
                   {m.certificate && <a className="arrow-link" href={asset(m.certificate)} target="_blank" rel="noopener noreferrer">View certificate</a>}
-                </div>
-              </li>
+                </motion.div>
+              </motion.li>
             ))}
           </ol>
         </div>

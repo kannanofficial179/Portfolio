@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import Title from './Title.jsx';
 import Icon from './Icon.jsx';
 import AreaArt from './AreaArt.jsx';
+import Tilt from './Tilt.jsx';
 import { areas, personal, plannedIdeas } from '../data/content.js';
 import { asset } from '../data/site.js';
 import { useSideScroll } from '../hooks/useSideScroll.js';
@@ -16,7 +17,7 @@ export default function Build() {
     <section className="build" id="work" aria-labelledby="workTitle">
       <div className="wrap build-head">
         <Title id="workTitle">What I work on</Title>
-        <p className="intro">My professional contributions at SKM, described by area, then a project of my own. Company systems, screens and data stay private, so the artwork is illustrative.</p>
+        <p className="intro">My professional contributions at SKM, described by area, then a project of my own. Company systems, screens and data stay private, so the mockups are illustrative.</p>
       </div>
 
       <div ref={section} className={`side${pinned ? ' pinned' : ''}`} style={{ height }}>
@@ -24,24 +25,25 @@ export default function Build() {
           <motion.ul ref={rail} className="rail" style={{ x }} onScroll={onScroll} tabIndex={pinned ? undefined : 0} aria-label="Work, scrolls sideways">
             {areas.map((area, i) => (
               <motion.li key={area.id} className={`spread spread-${i % 3}`} {...inView}>
-                <h3>{area.title}</h3>
+                <h3><span className="kind">Professional contribution</span>{area.title}</h3>
                 <dl>
                   <div><dt>The need</dt><dd>{area.need}</dd></div>
                   <div><dt>My part</dt><dd>{area.part}</dd></div>
-                  <div><dt>Technology</dt><dd>{area.tech.join(', ')}</dd></div>
+                  <div><dt>Technology</dt><dd><ul className="tech">{area.tech.map((t) => <li key={t}>{t}</li>)}</ul></dd></div>
                 </dl>
-                <motion.figure variants={{ off: { clipPath: 'inset(0 0 0 100%)' }, on: { clipPath: 'inset(0 0 0 0%)' } }} transition={{ duration: 0.8, ease: [0.7, 0, 0.2, 1] }}>
+                <Tilt className="shot" variants={{ off: { clipPath: 'inset(0 0 0 100%)' }, on: { clipPath: 'inset(0 0 0 0%)' } }} transition={{ duration: 0.8, ease: [0.7, 0, 0.2, 1] }}>
                   <AreaArt id={area.id} />
-                </motion.figure>
+                  <figcaption>Illustrative mockup</figcaption>
+                </Tilt>
               </motion.li>
             ))}
             <li className="spread spread-own" onFocus={() => pinned && goTo(areas.length)}>
-              <h3>{personal.name}</h3>
+              <h3><span className="kind">Personal project</span>{personal.name}</h3>
               <dl>
                 <div><dt>Problem</dt><dd>{personal.problem}</dd></div>
                 <div><dt>Solution</dt><dd>{personal.solution}</dd></div>
                 <div><dt>My contribution</dt><dd>{personal.part}</dd></div>
-                <div><dt>Technology</dt><dd>{personal.tech.join(', ')}</dd></div>
+                <div><dt>Technology</dt><dd><ul className="tech">{personal.tech.map((t) => <li key={t}>{t}</li>)}</ul></dd></div>
               </dl>
               <figure className="browser">
                 <span aria-hidden="true"><i /><i /><i /></span>

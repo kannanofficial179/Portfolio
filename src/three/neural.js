@@ -14,7 +14,7 @@ export function mountNeural(canvas, labels) {
   const front = new Vector3(0.42, 0.3, 1).normalize();
   const facing = new Quaternion();
   const point = new Vector3();
-  let active = 0;
+  let active = 0, hovered = -1;
 
   let seed = 7;
   const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -52,15 +52,18 @@ export function mountNeural(canvas, labels) {
       group.position.y = still ? 0 : Math.sin(time * 0.6) * 0.12;
       meshes.forEach((m, i) => {
         const on = i === active;
-        m.material.color.setHex(on ? HOT : BONE);
+        const over = i === hovered;
+        m.material.color.setHex(on || over ? HOT : BONE);
         m.material.wireframe = !on;
-        m.scale.setScalar(on ? 1.35 : 1);
+        const size = on ? 1.35 : over ? 1.25 : 1;
+        m.scale.setScalar(still ? size : m.scale.x + (size - m.scale.x) * Math.min(1, delta * 8));
         if (!still) m.rotation.y += delta * (on ? 1.2 : 0.4);
       });
       signals.forEach((s, i) => {
         const [a, b] = links[i];
-        s.visible = !still && (a === active || b === active);
-        const from = a === active ? a : b, to = a === active ? b : a;
+        s.visible = !still && (a === active || b === active || a === hovered || b === hovered);
+        const lead = a === active || a === hovered;
+        const from = lead ? a : b, to = lead ? b : a;
         s.position.lerpVectors(nodes[from], nodes[to], (time * 0.55 + i * 0.17) % 1);
       });
       group.updateMatrixWorld();
@@ -79,6 +82,7 @@ export function mountNeural(canvas, labels) {
 
   return {
     select(index) { active = index; stage.wake(); },
+    hover(index) { hovered = index; stage.wake(); },
     dispose: stage.dispose
   };
 }

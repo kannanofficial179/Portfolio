@@ -15,7 +15,7 @@ const tabs = ['All', ...certificateCategories.filter((c) => certificates.some((x
 /* A copy of the certificate with signatures, verification links, numbers and contact details blanked. */
 function Plate({ cert }) {
   return (
-    <a className="plate" href={asset(cert.image)} target="_blank" rel="noopener noreferrer">
+    <a className="plate" data-cursor="open" href={asset(cert.image)} target="_blank" rel="noopener noreferrer">
       <img src={asset(cert.image)} alt={`Certificate: ${cert.name}, ${cert.issuer}`} loading="lazy" />
       <span>Open full size</span>
     </a>
